@@ -125,6 +125,9 @@ exposto ao JavaScript.
 
 Distribua a pasta inteira `dist\Cofre NFe`, incluindo `_internal`. Não basta o
 exe. Credenciais, catálogo real, métricas e documentos não entram no build.
+Confira a versão e o commit em `versao-entrega.json` ao lado do executável.
+[Padrão de versionamento](../nunes-hub/MANUTENCAO.md#versionamento-das-entregas)
+
 O pacote usa `%LOCALAPPDATA%\Nunes\Cofre` para `emitentes_conhecidos.json`,
 `.cofre-gravacoes`, `desktop-tema.json` e `desktop-janela.json`. Tema claro é
 o padrão; escolha manual e posição sobrevivem à troca de porta e reinício.

@@ -14,6 +14,7 @@ from time import perf_counter
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from incidentes_nunes import registrar as registrar_incidente
 from requests import HTTPError, RequestException, Timeout
 
 from src.caminhos import pasta_preferencias
@@ -95,6 +96,8 @@ def diagnostico_execucao(empresa: Empresa, identificador: str | None = None):
     yield
   except BaseException as erro:
     _registrar('acesso_encerrado', resultado='falha', erro=_erro(erro))
+    if isinstance(erro, Exception):
+      registrar_incidente('cofre_portal')
     raise
   else:
     _registrar('acesso_encerrado', resultado='confirmado')

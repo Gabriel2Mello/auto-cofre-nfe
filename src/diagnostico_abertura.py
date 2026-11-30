@@ -1,4 +1,5 @@
 """Adaptador Cofre do diagnostico_nunes.py; fonte compartilhada no Hub."""
+from incidentes_nunes import registrar as registrar_incidente
 from diagnostico_nunes import detalhes as detalhes_nunes, registrar as registrar_nunes
 from src.caminhos import pasta_preferencias, recursos
 
@@ -12,5 +13,7 @@ def detalhes(erro, etapa):
 
 
 def registrar(erro, etapa):
-  return registrar_nunes(erro, etapa, aplicacao='cofre-nfe', pasta_preferencias=pasta_preferencias(),
-                        raiz_recursos=recursos(), arquivos=ARQUIVOS, nome='cofre-diagnostico.txt')
+  relatorio = registrar_nunes(erro, etapa, aplicacao='cofre-nfe', pasta_preferencias=pasta_preferencias(),
+                             raiz_recursos=recursos(), arquivos=ARQUIVOS, nome='cofre-diagnostico.txt')
+  registrar_incidente('cofre_abertura')
+  return relatorio
